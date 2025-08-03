@@ -1,3 +1,56 @@
-body {
-    background-color: skyblue;
+/* ======================
+   FICHIER DE SURCHARGES
+   ======================
+   Usage :
+   - Corrections urgentes
+   - Styles temporaires
+   - Ajustements spécifiques
+   - Styles critiques initiaux
+   Ne pas y mettre de styles permanents !
+*/
+
+/* Styles critiques (above-the-fold) */
+.minimal-header {
+    min-height: 80px;
+    background: var(--primary);
+    position: relative;
+    z-index: 100;
 }
+
+/* Corrections globales */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px; /* Pour l'espace du header fixe */
+}
+
+/* Messages flash */
+.flash-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    max-width: 300px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Corrections spécifiques (à documenter) */
+/*
+.header {
+    z-index: 100; 
+    À migrer vers components.css quand possible
+    Date: 2023-11-15
+    Raison: Bug de superposition
+*/
+
+/* 
+APP.CSS - Rôles :
+1. Corrections globales temporaires
+2. Styles critiques "above-the-fold"
+3. Surcharges d'urgence
+Éviter d'y ajouter des styles permanents - Privilégier l'architecture modulaire.
+*/

@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Découverte {{ pays.title }}{% endblock %}
+
+{% block body %}
+    <div class="page-pays">
+        <h1>{{ pays.title }}</h1>
+        <p class="description">{{ pays.description }}</p>
+        
+        <div class="galerie-pays">
+            {% for image in pays.images %}
+                <img src="{{ asset('build/images/pays/' ~ image) }}" 
+                     alt="{{ pays.title }}"
+                     class="photo-pays">
+            {% endfor %}
+        </div>
+        
+        <div class="points-forts">
+            <h2>À ne pas manquer</h2>
+            <ul>
+                {% for point in pays.highlights %}
+                    <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,277 @@
+<header class="main-header">
+    <div class="header-container">
+        <nav class="main-nav">
+            <section class="logo-phrase">
+                <img src="{{ asset('build/images/logo/logo.jpg') }}" alt="Logo Evasion Voyages" class="logo-img">
+                <div class="logo">
+                    <span class="evasion">Evasion</span>
+                    <span>Voyages</span>
+                </div>
+            </section>
+            <section class="intro">
+                <div id="clock"></div>
+            </section>
+            <div class="burger-menu-container">
+                <button class="burger-btn" id="burgerBtn" aria-label="Menu">
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                </button>
+            </div>
+            <div class="nav-wrapper">
+                <ul class="nav-links">
+                    <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                    <li><a href="#" onclick="history.back(); return false;">Destination</a></li>
+                    <li><a href="{{ path('contact') }}">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="mobile-nav" id="mobileNav">
+            <ul class="mobile-menu">
+                <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li><a href="#" onclick="history.back(); return false;">Destination</a></li>
+                {# <li><a href="{{ path('contact') }}">Contact</a></li> #}
+            </ul>
+        </div>
+    </div>
+</header>
+<style>
+/* Base Styles */
+.main-header {
+    background: linear-gradient(135deg, #1976d2 0%, #2d6a4f 100%);
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    position: relative;
+}
+
+/* Logo Section - aligné à gauche */
+.logo-phrase {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.evasion{
+    letter-spacing: 0.1rem;
+}
+
+/* Clock - centré */
+.intro {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+#clock {
+    color: #151414ff; 
+    font-weight: 400;
+    background:white;
+    padding:5px;
+    text-shadow: 0 0 5px rgba(3, 71, 8, 0.5); 
+}
+
+#clock:hover {
+    background: linear-gradient(135deg, #1976d2 0%, #2d6a4f 100%);
+}
+
+.nav-wrapper {
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+}
+
+/* Burger Menu - caché par défaut */
+.burger-menu-container {
+    display: none;
+}
+
+/* Mobile Navigation - caché par défaut */
+.mobile-nav {
+    display: none;
+}
+
+/* Responsive - pour tablettes et mobiles */
+@media (max-width: 992px) {
+    /* Cache la navigation desktop */
+    .nav-wrapper {
+        display: none;
+    }
+       /* Réorganise le header en colonne */
+    .main-nav {
+        display: grid;
+        grid-template-areas: 
+            "logo burger"
+            "clock clock";
+        align-items: center;
+        padding-bottom: 1rem;
+    }
+    
+    
+    /* Première ligne (logo + burger menu) */
+    .logo-phrase, .burger-menu-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    /* Positionnement de l'horloge */
+    .intro {
+        position: static;
+        order: 2; /* Met l'horloge en deuxième position */
+        transform: none;
+        left: auto;
+        text-align: center;
+        margin-top: 1rem;
+        padding: 0.5rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Ajustement du burger menu */
+    .burger-menu-container {
+        order: 1; /* Garde le burger à droite */
+    }
+    
+    /* Cache la nav desktop */
+    .nav-wrapper {
+        display: none;
+    }
+    
+    /* Style du menu mobile */
+    .mobile-nav.active {
+        display: block;}
+    
+    /* Affiche le burger menu */
+    .burger-menu-container {
+        display: block;
+        width: 44px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .burger-btn {
+        background: transparent;
+        border: none;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .burger-line {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: white;
+        transition: all 0.3s ease;
+    }
+    
+    /* Style du menu mobile quand il est ouvert */
+    .mobile-nav.active {
+        display: block;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 280px;
+        height: 100vh;
+        background: linear-gradient(135deg, #1976d2 0%, #2d6a4f 100%);
+        padding: 100px 30px 30px;
+        box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+        z-index: 1000;
+    }
+    
+    .mobile-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .mobile-menu a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.2rem;
+        display: block;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    /* Animation du burger en croix */
+    .burger-btn.active .burger-line:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    
+    .burger-btn.active .burger-line:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .burger-btn.active .burger-line:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    
+    /* Effet hover sur le burger */
+    .burger-menu-container:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+}
+
+</style>

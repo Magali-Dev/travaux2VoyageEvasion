@@ -1,0 +1,102 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Evasion - Votre agence de voyage{% endblock %}
+
+{% block body %}
+    <section class="agence-presentation">
+        <div class="presentation">
+            <h1 class="agence-titre">Evasion Voyages</h1>
+            <p class="agence-slogan">Projet frontend par Magali Bernardin-Bichet</p>
+            
+            <div class="agence-description">
+                <p>Bienvenue sur ce projet de démonstration frontend, développé avec Symfony et Webpack Encore. Ce site vitrine pour une agence de voyage fictive met en œuvre :</p>
+                
+                <ul class="tech-list">
+                    <li>Une architecture MVC propre avec Symfony</li>
+                    <li>Un frontend dynamique avec Twig et JavaScript</li>
+                    <li>Un système de templating modulaire</li>
+                    <li>Une intégration responsive complète</li>
+                    <li>L'utilisation de Webpack pour les assets</li>
+                </ul>
+                
+                <p>Ce projet pédagogique démontre mes compétences en :</p>
+                <div class="skills">
+                    <span class="skill-badge">Intégration web</span>
+                    <span class="skill-badge">UX/UI</span>
+                    <span class="skill-badge">Symfony</span>
+                    <span class="skill-badge">Twig</span>
+                </div>
+            </div>
+        </div>
+   
+        <div class="agence-details">
+                <div class="detail-item">
+                    <span class="detail-icon">✈️</span>
+                    <span>+5 000 clients satisfaits</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">🌍</span>
+                    <span>Destinations dans 60 pays</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">⭐</span>
+                    <span>Certifié "Excellence" depuis 2018</span>
+                </div>
+            </div>
+    </section>
+
+    <section class="continents-intro">
+        <h2>Où souhaitez-vous partir ?</h2>
+        <p>Explorez nos destinations phares à travers le monde et laissez-vous inspirer par la diversité de nos offres.</p>
+    </section>
+
+    <section class="continents">
+        <!-- Carte Europe -->
+        <div class="continent-card">
+            <img src="{{ asset('build/images/continents/europe.jpg') }}" alt="Europe" class="continent-img">
+            <div class="continent-overlay">
+                <h2>Europe</h2>
+                <p>Découvrez le riche patrimoine culturel européen</p>
+                 <a href="{{ path('app_continent', {'name': 'europe'}) }}" class="btn-explore">Explorer l'europe</a>
+            </div>
+        </div>
+        <div class="continent-card">
+                <img src="{{ asset('build/images/continents/asie.jpg') }}" alt="Asie" class="continent-img">
+                <div class="continent-overlay">
+                    <h2>Asie</h2>
+                    <p>Voyage entre traditions et modernité</p>
+                    <a href="{{ path('app_continent', {'name': 'asie'}) }}" class="btn-explore">Explorer l'Asie</a>
+                </div>
+         </div>
+            
+            <!-- Carte Afrique -->
+        <div class="continent-card">
+            <img src="{{ asset('build/images/continents/afrique.jpg') }}" alt="Afrique" class="continent-img">
+            <div class="continent-overlay">
+                <h2>Afrique</h2>
+                <p>Safaris et paysages à couper le souffle</p>
+                <a href="{{ path('app_continent', {'name': 'afrique'}) }}" class="btn-explore">Explorer l'Afrique</a>
+            </div>
+        </div>
+            
+            <!-- Carte Amérique -->
+        <div class="continent-card">
+            <img src="{{ asset('build/images/continents/amerique.jpg') }}" alt="Amérique" class="continent-img">
+            <div class="continent-overlay">
+                <h2>Amérique</h2>
+                <p>Des grandes villes aux paysages naturels</p>
+                <a href="{{ path('app_continent', {'name': 'amerique'}) }}" class="btn-explore">Explorer l'Amérique</a>
+            </div>
+        </div>
+            
+            <!-- Carte Îles -->
+        <div class="continent-card">
+            <img src="{{ asset('build/images/continents/iles.jpg') }}" alt="Îles" class="continent-img">
+            <div class="continent-overlay">
+                <h2>Îles Paradisiaques</h2>
+                <p>Plages de sable fin et eaux turquoises</p>
+                <a href="{{ path('app_continent', {'name': 'iles'}) }}" class="btn-explore">Explorer les îles</a>
+            </div>
+        </div>
+    </section>
+  {% endblock %}

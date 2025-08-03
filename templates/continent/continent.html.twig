@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="conteneur-principal">
+        <div class="entete-continent">
+            <h1>{{ continent.title }}</h1>
+            <p class="description">{{ continent.description }}</p>
+            <div class="points-forts">
+                <span class="badge-merveilles">🌏 {{ continent.images|length }} merveilles</span>
+                <span class="badge-experience">⭐ Expérience unique</span>
+            </div>
+        </div>
+        
+        {% if continent.images is defined and continent.images is not empty %}
+            <div class="galerie-continent">
+                {% for image in continent.images %}
+                    <div class="carte-image">
+                        <div class="cadre-image">
+                            <img src="{{ asset('build/images/continents/' ~ image) }}" 
+                                 alt="Découverte {{ continent.title }}"
+                                 class="image-zoom"
+                                 onerror="this.src='{{ asset('build/images/placeholder.jpg') }}'">
+                            <div class="survol-image">
+                                 <h3>{{ image|split('/')|last|replace({'.jpg': '', '.png': '', '_': ' '})|title }}</h3>
+                                <p>
+                                    {% set descriptions = [
+                                        "Un paysage à couper le souffle",
+                                        "Culture exceptionnelle",
+                                        "Expérience immersive",
+                                        "Joyau caché",
+                                        "Vue panoramique"
+                                    ] %}
+                                    {{ descriptions[loop.index0 % descriptions|length] }}
+                                </p>
+                                <a href="{{ path('app_pays', {'name': image|split('/')|last|replace({'.jpg': '', '.png': ''})|lower }) }}" class="bouton-decouvrir">
+                                    Voir plus →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="message-avertissement">
+                <i class="icone-avertissement"></i>
+                Aucune image disponible
+            </div>
+        {% endif %}
+        
+        <div class="appel-action">
+            <h2>Prêt à partir ?</h2>
+            <p>Votre aventure en {{ continent.title }} vous attend</p>
+            <a href="#" class="bouton-reserver">
+                ✈ Réserver maintenant
+            </a>
+        </div>
+    </div>
+{% endblock %}

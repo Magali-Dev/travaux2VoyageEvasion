@@ -1,0 +1,170 @@
+/* Conteneur principal */
+.conteneur-principal {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* En-tête */
+.entete-continent {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.entete-continent h1 {
+    font-size: 2.5rem;
+    color: #2d6a4f;
+    margin-bottom: 1rem;
+}
+
+.description {
+    font-size: 1.2rem;
+    color: #555;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Badges */
+.points-forts {
+    margin-top: 1.5rem;
+}
+
+.badge-merveilles, .badge-experience {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin: 0 0.5rem;
+    font-weight: 600;
+}
+
+.badge-merveilles {
+    background-color: #2d6a4f;
+    color: white;
+}
+
+.badge-experience {
+    background-color: #52b788;
+    color: white;
+}
+
+/* Galerie */
+.galerie-continent {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.carte-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    background: #f8f9fa; 
+}
+
+.carte-image:hover {
+    transform: translateY(-10px);
+}
+
+.cadre-image {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+   
+}
+
+
+.image-zoom {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.carte-image:hover .image-zoom {
+    transform: scale(1.1);
+}
+
+.survol-image {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: white;
+    padding: 2rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.carte-image:hover .survol-image {
+    transform: translateY(0);
+}
+
+.survol-image h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.survol-image p {
+    margin-bottom: 1rem;
+    opacity: 0.9;
+}
+
+/* Boutons */
+.bouton-decouvrir {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid white;
+    padding-bottom: 2px;
+    transition: all 0.3s ease;
+}
+
+.bouton-decouvrir:hover {
+    color: #d8f3dc;
+    border-color: #d8f3dc;
+}
+
+/* Appel à l'action */
+.appel-action {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.appel-action h2 {
+    margin-bottom: 1rem;
+    color: #1b4332;
+}
+
+.bouton-reserver {
+    display: inline-block;
+    background-color: #2d6a4f;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+
+.bouton-reserver:hover {
+    background-color: #1b4332;
+    transform: translateY(-2px);
+}
+
+/* Message d'avertissement */
+.message-avertissement {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    margin: 2rem 0;
+}
